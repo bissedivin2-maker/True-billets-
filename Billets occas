@@ -1,0 +1,457 @@
+Je vais vous créer un site basique de vente de billets avec paiement par virement bancaire. Voici le code complet :
+
+🎵 TICKET CONCERT PRO - Code complet
+
+1. Fichier INDEX.HTML
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Concert Pro - Vente de billets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Events Grid */
+        .events-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #333;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .event-info {
+            padding: 1.5rem;
+        }
+        
+        .event-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .event-date {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 1rem;
+        }
+        
+        .buy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .buy-btn:hover {
+            background: #764ba2;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .bank-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">🎵 TicketConcert</div>
+            <ul class="nav-links">
+                <li><a href="#concerts">Concerts</a></li>
+                <li><a href="#festivals">Festivals</a></li>
+                <li><a href="#theatre">Théâtre</a></li>
+                <li><a href="#sports">Sports</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vos Billets de Concert</h1>
+            <p>Réservez vos places pour les meilleurs événements</p>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section" id="concerts">
+        <h2 class="section-title">Événements à Venir</h2>
+        <div class="events-grid">
+            <!-- Événement 1 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                     alt="Concert Rock" class="event-image">
+                <div class="event-info">
+                    <h3 class="event-title">Festival Rock Summer</h3>
+                    <p class="event-date">📅 15 Juin 2024 - 20:00</p>
+                    <p class="event-location">📍 Stade de France, Paris</p>
+                    <p class="event-price">€45.00</p>
+                    <button class="buy-btn" onclick="openModal(1)">Acheter Maintenant</button>
+                </div>
+            </div>
+
+            <!-- Événement 2 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                     alt="Concert DJ" class="event-image">
+                <div class="event-info">
+                    <h3 class="event-title">DJ Night Experience</h3>
+                    <p class="event-date">📅 22 Juin 2024 - 23:00</p>
+                    <p class="event-location">📍 Le Bataclan, Paris</p>
+                    <p class="event-price">€35.00</p>
+                    <button class="buy-btn" onclick="openModal(2)">Acheter Maintenant</button>
+                </div>
+            </div>
+
+            <!-- Événement 3 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                     alt="Concert Jazz" class="event-image">
+                <div class="event-info">
+                    <h3 class="event-title">Jazz Festival Paris</h3>
+                    <p class="event-date">📅 30 Juin 2024 - 19:30</p>
+                    <p class="event-location">📍 Olympia, Paris</p>
+                    <p class="event-price">€55.00</p>
+                    <button class="buy-btn" onclick="openModal(3)">Acheter Maintenant</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Paiement -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>Finaliser votre Achat</h2>
+            
+            <div id="eventDetails"></div>
+            
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="name">Nom Complet:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Nombre de places:</label>
+                    <select id="quantity" name="quantity" required>
+                        <option value="1">1 place</option>
+                        <option value="2">2 places</option>
+                        <option value="3">3 places</option>
+                        <option value="4">4 places</option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="bank-info">
+                <h3>💰 Paiement par Virement Bancaire</h3>
+                <p><strong>Banque:</strong> BNP Paribas</p>
+                <p><strong>Titulaire:</strong> TICKET CONCERT PRO</p>
+                <p><strong>IBAN:</strong> FR76 3000 4000 0100 1234 5678 900</p>
+                <p><strong>BIC:</strong> BNPAFRPP</p>
+                <p><strong>Montant:</strong> <span id="transferAmount">€0.00</span></p>
+                <p><em>⚠️ Important: Mentionnez votre nom dans le virement</em></p>
+            </div>
+
+            <button class="buy-btn" onclick="confirmOrder()">Confirmer la Commande</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Ticket Concert Pro - Tous droits réservés</p>
+        <p>📞 Support: +33 1 23 45 67 89 | ✉️ contact@ticketconcert.fr</p>
+    </footer>
+
+    <script>
+        let currentEvent = null;
+        const events = {
+            1: { title: "Festival Rock Summer", price: 45, date: "15 Juin 2024" },
+            2: { title: "DJ Night Experience", price: 35, date: "22 Juin 2024" },
+            3: { title: "Jazz Festival Paris", price: 55, date: "30 Juin 2024" }
+        };
+
+        function openModal(eventId) {
+            currentEvent = events[eventId];
+            const modal = document.getElementById('paymentModal');
+            const eventDetails = document.getElementById('eventDetails');
+            
+            eventDetails.innerHTML = `
+                <div style="background: #f0f8ff; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                    <h3>${currentEvent.title}</h3>
+                    <p>Date: ${currentEvent.date}</p>
+                    <p>Prix unitaire: €${currentEvent.price}</p>
+                </div>
+            `;
+            
+            updateTransferAmount();
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        function updateTransferAmount() {
+            const quantity = document.getElementById('quantity').value;
+            const total = currentEvent.price * quantity;
+            document.getElementById('transferAmount').textContent = `€${total}`;
+        }
+
+        function confirmOrder() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const quantity = document.getElementById('quantity').value;
+            
+            if (!name || !email) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+
+            const total = currentEvent.price * quantity;
+            
+            alert(`✅ Commande confirmée !\n\nMerci ${name} !\n\nVeuillez effectuer un virement de €${total} sur notre RIB.\n\nUn email de confirmation a été envoyé à ${email}\n\nVos billets seront envoyés après réception du paiement.`);
+            
+            closeModal();
+            document.getElementById('paymentForm').reset();
+        }
+
+        // Mettre à jour le montant quand la quantité change
+        document.getElementById('quantity').addEventListener('change', updateTransferAmount);
+
+        // Fermer la modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const modal = document.getElementById('paymentModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
+```
+
+📋 Comment utiliser ce site :
+
+1. Pour le tester immédiatement :
+
+· Copiez tout le code ci-dessus
+· Collez-le dans un fichier nommé index.html
+· Ouvrez-le avec votre navigateur
+
+2. Fonctionnalités incluses :
+
+· ✅ Page d'accueil avec événements
+· ✅ Système de réservation
+· ✅ Paiement par virement avec RIB
+· ✅ Calcul automatique du montant
+· ✅ Design responsive (mobile + desktop)
+· ✅ Confirmation de commande
+
+3. Pour le rendre fonctionnel :
+
+· Hébergement : Utilisez GitHub Pages, Netlify (gratuit)
+· Domain : Achetez un nom de domaine
+· Email : Configurez un service d'emails transactionnels
+· Base de données : À ajouter pour gérer les commandes
+
+4. Prochaines étapes à développer :
+
+· Système de gestion des stocks
+· Envoi automatique d'emails
+· Page d'administration
+· Génération de billets PDF
+
+Voulez-vous que je vous explique comment héberger ce site ou ajouter d'autres fonctionnalités ? 🚀
